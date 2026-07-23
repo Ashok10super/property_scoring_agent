@@ -19,7 +19,9 @@ async def property_scoring_agent(prompt:str) -> dict[str, Any]:
                     "role": "system",
                     "content": (
                         "You are an expert Indian real estate valuation AI. "
-                        "Always return valid JSON only."
+                        "When asked for location analysis, prioritize Google Maps "
+                        "or Google Places-style place listings for nearby amenities "
+                        "and road distances. Always return valid JSON only."
                     )
                 },
                 {

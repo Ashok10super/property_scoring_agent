@@ -21,9 +21,11 @@ async def update_data_to_collection(database_connection:AsyncDatabase,data:dict,
     try:
         collection = database_connection['baanknet']
         if is_new_dict:
-            print(is_new_dict,condition,dict_name,data)
+            if not dict_name:
+                return {"is_error":True,"data":"dict_name is required when is_new_dict is True"}
             update_result =  await collection.update_one(condition,{"$set":{dict_name:data}})
-        update_result = await collection.update_one(condition,{"$set":data})
+        else:
+            update_result = await collection.update_one(condition,{"$set":data})
         logging.info(
             "Updated collection matched=%s modified=%s did_upsert=%s",
             update_result.matched_count,

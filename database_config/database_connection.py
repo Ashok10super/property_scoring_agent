@@ -14,4 +14,3 @@ def connect_to_mongodb():
         return client
     except ConnectionFailure as e:
         logging.error(e)
-        sys.exit()
